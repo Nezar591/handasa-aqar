@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هندسة وعقار | منصة الخدمات الهندسية والعقارات المتكاملة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f3d3e;
+      --primary-dark: #092627;
+      --primary-light: #e6f0f0;
+      --accent: #c58b2a;
+      --accent-hover: #a8731c;
+      --accent-soft: #fdf6e7;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --text: #1b2428;
+      --muted: #5c6b73;
+      --border: #dfe5e8;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --info: #1d4ed8;
+      --info-bg: #dbeafe;
+      --shadow-sm: 0 2px 8px rgba(15, 61, 62, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 61, 62, 0.09);
+      --radius: 14px;
+      --radius-sm: 9px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* Header / Navbar */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #e5b354);
+      display: grid;
+      place-items: center;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(197, 139, 42, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 11.5px;
+      color: #d5e3e3;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #e6efef;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(197, 139, 42, 0.35);
+    }
+
+    .nav-btn.admin-pill {
+      border-color: rgba(229, 179, 84, 0.5);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-btn.admin-pill.active {
+      background: #fff;
+      color: var(--primary-dark);
+      border-color: #fff;
+    }
+
+    .badge-count {
+      background: #ef4444;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(125deg, var(--primary-dark) 0%, var(--primary) 58%, #17585a 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 34px 28px;
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: -60px;
+      bottom: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(197, 139, 42, 0.14);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: #f6d89c;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .hero h2 {
+      font-size: 29px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 span {
+      color: #f3c46b;
+    }
+
+    .hero p {
+      color: #dce9e9;
+      font-size: 15px;
+      margin-bottom: 20px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(197, 139, 42, 0.35);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: 7px;
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .hero-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #f6d89c;
+    }
+
+    .journey-steps {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .journey-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #eef5f5;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Section Title */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .section-header p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Cards & Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .card p.desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5dc;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 61, 62, 0.1);
+    }
+
+    textarea.form-control {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    /* Property Cards */
+    .prop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .prop-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .prop-banner {
+      height: 128px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #124547 0%, #206466 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .prop-banner.land {
+      background: linear-gradient(135deg, #274c3b 0%, #3d735a 100%);
+    }
+
+    .prop-banner.commercial {
+      background: linear-gradient(135deg, #4a3514 0%, #7d591e 100%);
+    }
+
+    .prop-top-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pill-type {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .pill-verified {
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .pill-unverified {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .prop-price {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fde09e;
+    }
+
+    .prop-body {
+      padding: 16px;
+      flex: 1;
+    }
+
+    .prop-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .prop-loc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .prop-specs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      background: #f8fafb;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #edf1f4;
+      margin-bottom: 10px;
+    }
+
+    .prop-notes {
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .prop-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: #fafbfc;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Calculator */
+    .calc-results {
+      background: var(--primary-light);
+      border: 1px solid #bfd7d7;
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .result-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .result-box .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .result-box .val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .result-box.highlight {
+      background: var(--accent-soft);
+      border-color: #e6be73;
+    }
+
+    .result-box.highlight .val {
+      color: #8f5d0d;
+      font-size: 20px;
+    }
+
+    /* KPI / Admin */
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card .kpi-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-card .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f7;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .st-new { background: var(--info-bg); color: var(--info); }
+    .st-progress { background: var(--warning-bg); color: var(--warning); }
+    .st-done { background: var(--success-bg); color: var(--success); }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+      max-height: 240px;
+      overflow: auto;
+      white-space: pre;
+      margin: 10px 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 24, 28, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 250;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      border-right: 4px solid var(--accent);
+      animation: fadeIn 0.2s ease;
+    }
+
+    footer {
+      background: var(--primary-dark);
+      color: #cbdadb;
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+
+    footer strong {
+      color: #f6d89c;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid-3, .grid-2, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .hero h2 {
+        font-size: 23px;
+      }
+    }
+
+    @media print {
+      header, nav, .hero-actions, .btn, .filter-bar, footer, .toast-wrap, .modal-backdrop {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .page-section {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="switchTab('home')">
+        <div class="brand-logo">هـ ع</div>
+        <div class="brand-text">
+          <h1 id="brandTitleDisplay">هندسة وعقار</h1>
+          <span id="brandSloganDisplay">منظومة متكاملة للتصميم، الإشراف، الفحص، والعقارات</span>
+        </div>
+      </div>
+
+      <nav id="mainNav">
+        <button type="button" class="nav-btn active" data-tab="home" onclick="switchTab('home')">الرئيسية</button>
+        <button type="button" class="nav-btn" data-tab="properties" onclick="switchTab('properties')">العقارات</button>
+        <button type="button" class="nav-btn" data-tab="services" onclick="switchTab('services')">الخدمات والمخططات</button>
+        <button type="button" class="nav-btn" data-tab="calculator" onclick="switchTab('calculator')">حاسبة البناء</button>
+        <button type="button" class="nav-btn" data-tab="partners" onclick="switchTab('partners')">المقاولون والموردون</button>
+        <button type="button" class="nav-btn admin-pill" data-tab="admin" onclick="switchTab('admin')">
+          لوحة م. نزار
+          <span class="badge-count" id="requestsBadge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- 1. HOME SECTION -->
+    <section id="tab-home" class="page-section active">
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-tag">موثوقية هندسية + سوق عقاري منظم + إدارة مكتبية عن بُعد</div>
+            <h2>من اختيار الأرض والمخطط.. <span>إلى البناء المضمون والاستثمار الآمن</span></h2>
+            <p>
+              منصة <strong>«هندسة وعقار»</strong> بإشراف ومتابعة <strong>م. نزار الضراسي</strong> تجمع بين بيع وشراء وتأجير العقارات الموثقة وبين التصميم الهندسي، الإشراف وتقارير المغتربين، الفحص قبل الشراء، وحساب الكميات والتكاليف في مكان واحد.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-accent" onclick="switchTab('properties')">تصفح العقارات الموثقة</button>
+              <button type="button" class="btn btn-ghost-light" onclick="switchTab('services')">اطلب خدمة هندسية أو مخططاً</button>
+              <button type="button" class="btn btn-ghost-light" onclick="switchTab('calculator')">احسب تكلفة البناء</button>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <h3>رحلة العميل والمغترب داخل المنصة</h3>
+            <ul class="journey-steps">
+              <li>
+                <span class="step-num">1</span>
+                <span><strong>اختر أرضك أو عقارك:</strong> تصفح العروض أو اطلب فحصاً هندسياً ومساحياً قبل الشراء.</span>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <span><strong>صمّم واحسب بدقة:</strong> اختر مخططاً جاهزاً أو تصميماً خاصاً واحسب كميات المواد والتكلفة.</span>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <span><strong>تابع بإشراف وتدقيق:</strong> تقارير دورية، مراجعة فواتير ومستخلصات، ووصول فوري للطلبات.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2>لماذا «هندسة وعقار»؟</h2>
+          <p>نحوّل العشوائية العقارية والإنشائية إلى قرارات مدروسة مدعومة بالخبرة الهندسية والتدقيق.</p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 28px;">
+        <div class="card">
+          <div class="feature-icon">✓</div>
+          <h3>عقارات موثقة ومفحوصة هندسياً</h3>
+          <p class="desc">تمييز الأراضي والمباني التي تم التحقق من أبعادها أو فحص سلامتها الإنشائية لتقليل مخاطر الشراء والاستثمار.</p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('properties')">عرض العقارات</button>
+        </div>
+        <div class="card">
+          <div class="feature-icon">📐</div>
+          <h3>تصميم وإشراف وتدقيق فواتير</h3>
+          <p class="desc">مخططات معمارية وإنشائية وواجهات، تقارير إشراف دورية للمغتربين، وحصر كميات وتدقيق فواتير المقاولات.</p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('services')">استكشف الخدمات</button>
+        </div>
+        <div class="card">
+          <div class="feature-icon">🧮</div>
+          <h3>حاسبة ذكية وتدفق طلبات فوري</h3>
+          <p class="desc">تقدير أولي لكميات الحديد والإسمنت والبلوك والتكلفة، مع حفظ كل طلب في صفحة الطلبات وإرساله للواتساب فوراً.</p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('calculator')">افتح الحاسبة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROPERTIES SECTION -->
+    <section id="tab-properties" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>سوق العقارات والأراضي (بيع - شراء - إيجار)</h2>
+          <p>ابحث عن أرض أو منزل أو عمارة أو محل تجاري، أو أضف إعلانك العقاري، أو اطلب فحصاً هندسياً قبل الشراء.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openInspectionModal('عقار عام / أرض')">طلب فحص هندسي قبل الشراء</button>
+          <button type="button" class="btn btn-accent btn-sm" onclick="openAddPropertyModal()">+ إضافة عقار جديد</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="form-group">
+          <label for="filterDeal">نوع التعامل</label>
+          <select id="filterDeal" class="form-control" onchange="renderProperties()">
+            <option value="all">الكل (بيع / شراء / إيجار)</option>
+            <option value="بيع">للبيع</option>
+            <option value="إيجار">للإيجار</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filterType">نوع العقار</label>
+          <select id="filterType" class="form-control" onchange="renderProperties()">
+            <option value="all">جميع الأنواع</option>
+            <option value="أرض">أرض</option>
+            <option value="منزل">منزل</option>
+            <option value="عمارة">عمارة</option>
+            <option value="محل تجاري">محل تجاري</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filterVerified">حالة الفحص الهندسي</label>
+          <select id="filterVerified" class="form-control" onchange="renderProperties()">
+            <option value="all">الكل</option>
+            <option value="verified">مفحوص وموثق هندسياً ✓</option>
+            <option value="unverified">بانتظار الفحص</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filterSearch">بحث بالمنطقة أو العنوان</label>
+          <input type="text" id="filterSearch" class="form-control" placeholder="مثال: القاعدة، إب، شارع الثلاثين..." oninput="renderProperties()" />
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="resetPropertyFilters()">إعادة ضبط</button>
+      </div>
+
+      <div id="propertiesGrid" class="grid-3"></div>
+    </section>
+
+    <!-- 3. ENGINEERING SERVICES & READY PLANS -->
+    <section id="tab-services" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>الخدمات الهندسية ومتجر المخططات الجاهزة</h2>
+          <p>خدمات تصميم، إشراف ومتابعة للمغتربين، حصر كميات وتدقيق فواتير، ومخططات مدروسة جاهزة للاعتماد والتعديل.</p>
+        </div>
+        <button type="button" class="btn btn-accent" onclick="openServiceModal('تصميم معماري وإنشائي متكامل')">+ اطلب خدمة هندسية مخصصة</button>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 30px;">
+        <div class="card">
+          <div class="feature-icon">🏛️</div>
+          <h3>التصميم المعماري والإنشائي والواجهات</h3>
+          <p class="desc">إعداد المخططات المعمارية، الإنشائية، التمديدات، وتصاميم الواجهات ثلاثية الأبعاد (3D) بما يلائم طبيعة الأرض والميزانية.</p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openServiceModal('تصميم معماري وإنشائي وواجهات')">اطلب الخدمة الآن</button>
+        </div>
+        <div class="card">
+          <div class="feature-icon">📡</div>
+          <h3>الإشراف الهندسي وتقارير المغتربين</h3>
+          <p class="desc">متابعة مراحل البناء أو الترميم أو التشطيب وإرسال تقارير فنية مصورة وجداول إنجاز وملاحظات دورية للمالك والمغترب.</p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openServiceModal('إشراف هندسي وتقارير متابعة للمغتربين')">اطلب باقة إشراف</button>
+        </div>
+        <div class="card">
+          <div class="feature-icon">📊</div>
+          <h3>حصر الكميات وتدقيق فواتير المقاولات</h3>
+          <p class="desc">مراجعة فواتير الموردين والمقاولين ومستخلصات العمال ومقارنتها بالكميات الفعلية والأسعار السوقية لكشف الفروقات والهدر.</p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openServiceModal('حصر كميات وتدقيق فواتير ومستخلصات')">اطلب تدقيقاً هندسياً</button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2>متجر المخططات الجاهزة (قابلة للتعديل حسب أرضك)</h2>
+          <p>نماذج مخططات عملية لمساحات شائعة؛ اختر المخطط واطلبه مع إمكانية تعديل الأبعاد أو الواجهة.</p>
+        </div>
+      </div>
+
+      <div id="plansGrid" class="grid-3"></div>
+    </section>
+
+    <!-- 4. BUILDING COST CALCULATOR -->
+    <section id="tab-calculator" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>حاسبة تكاليف وكميات البناء التقديرية</h2>
+          <p>احسب تقديراً أولياً لحديد التسليح، الإسمنت، البلوك، والتكلفة الإجمالية، ثم أرسل النتيجة لطلب حصر كميات دقيق.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>بيانات المشروع</h3>
+          <p class="desc">أدخل أبعاد البناء وعدد الأدوار ومستوى التشطيب للحصول على تقدير فوري.</p>
+
+          <div class="grid-2" style="gap:12px;">
+            <div class="form-group">
+              <label for="calcArea">مساحة الدور الواحد (م²)</label>
+              <input type="number" id="calcArea" class="form-control" value="150" min="30" max="5000" oninput="calculateBuilding()" />
+            </div>
+            <div class="form-group">
+              <label for="calcFloors">عدد الأدوار</label>
+              <input type="number" id="calcFloors" class="form-control" value="2" min="1" max="15" oninput="calculateBuilding()" />
+            </div>
+            <div class="form-group">
+              <label for="calcFinish">مرحلة / مستوى التنفيذ</label>
+              <select id="calcFinish" class="form-control" onchange="calculateBuilding()">
+                <option value="skeleton">هيكل عظمي فقط (أساسات + أعمدة + أسقف + بلوك)</option>
+                <option value="standard" selected>تشطيب اقتصادي عملي</option>
+                <option value="luxury">تشطيب متكامل حديث</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="calcCurrency">العملة / وحدة التسعير التقديرية</label>
+              <select id="calcCurrency" class="form-control" onchange="calculateBuilding()">
+                <option value="USD" selected>دولار أمريكي ($ - تقدير استرشادي)</option>
+                <option value="SAR">ريال سعودي (ر.س - تقدير استرشادي)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent" onclick="sendCalculatorToRequests()">إرسال الحساب وطلب حصر كميات دقيق</button>
+            <button type="button" class="btn btn-outline" onclick="resetCalculator()">قيم افتراضية</button>
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <h3 style="color:var(--primary-dark); margin-bottom:6px;">النتائج التقديرية الأولية</h3>
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">
+            إجمالي المسطحات: <strong id="resTotalArea">300 م²</strong> — تقدير استرشادي يعتمد على المخطط الإنشائي والأسعار المحلية وقت التنفيذ.
+          </p>
+
+          <div class="grid-2" style="gap:12px; margin-bottom:12px;">
+            <div class="result-box">
+              <div class="label">حديد التسليح التقديري</div>
+              <div class="val" id="resSteel">18.0 طن</div>
+            </div>
+            <div class="result-box">
+              <div class="label">الإسمنت التقديري</div>
+              <div class="val" id="resCement">1,650 كيس</div>
+            </div>
+            <div class="result-box">
+              <div class="label">البلوك التقديري</div>
+              <div class="val" id="resBlocks">11,400 بلوكة</div>
+            </div>
+            <div class="result-box highlight">
+              <div class="label">التكلفة الإجمالية التقديرية</div>
+              <div class="val" id="resCost">$ 66,000</div>
+            </div>
+          </div>
+
+          <p style="font-size:12px; color:#385254;">
+            * للحصول على جدول كميات تفصيلي دقيق (BOQ) ومراجعة فواتير المقاولين، أرسل هذه البيانات إلى م. نزار الضراسي مباشرة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PARTNERS (CONTRACTORS & SUPPLIERS) -->
+    <section id="tab-partners" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>بوابة المقاولين والموردين والمكاتب المعتمدة</h2>
+          <p>سجّل منشأتك أو ورشتك أو مكتبك العقاري ضمن شبكة المنصة لتلقي فرص العمل وطلبات عروض الأسعار.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>تسجيل شريك جديد (مقاول / مورد / مكتب عقاري)</h3>
+          <p class="desc">املأ البيانات التالية ليتم تسجيل طلب انضمامك وإرساله مباشرة للإدارة.</p>
+
+          <form id="partnerForm" onsubmit="submitPartner(event)">
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="partnerName">اسم المنشأة / المقاول / المكتب *</label>
+              <input type="text" id="partnerName" class="form-control" required placeholder="مثال: مؤسسة البنيان للمقاولات / معرض مواد البناء" />
+            </div>
+            <div class="grid-2" style="gap:12px; margin-bottom:12px;">
+              <div class="form-group">
+                <label for="partnerCategory">التخصص *</label>
+                <select id="partnerCategory" class="form-control" required>
+                  <option value="مقاولات عامة وبناء">مقاولات عامة وبناء</option>
+                  <option value="مورد مواد بناء وحديد وإسمنت">مورد مواد بناء وحديد وإسمنت</option>
+                  <option value="مكتب عقاري ومساحة">مكتب عقاري ومساحة</option>
+                  <option value="تشطيبات وكهرباء وسباكة">تشطيبات وكهرباء وسباكة</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="partnerCity">المدينة / المنطقة *</label>
+                <input type="text" id="partnerCity" class="form-control" required placeholder="مثال: القاعدة / إب" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="partnerPhone">رقم التواصل / واتساب *</label>
+              <input type="tel" id="partnerPhone" class="form-control" required placeholder="مثال: 77XXXXXXX" />
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="partnerNotes">نبذة مختصرة عن الخدمات والخبرات</label>
+              <textarea id="partnerNotes" class="form-control" placeholder="اذكر أبرز الأعمال، الطاقة التنفيذية، أو الأصناف المتوفرة..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent">إرسال طلب الانضمام (صفحة الطلبات + واتساب)</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="section-header" style="margin-bottom:12px;">
+            <div>
+              <h2 style="font-size:18px;">الشركاء المسجلون في الشبكة</h2>
+              <p>قائمة الجهات المسجلة والمنضمة للمنصة.</p>
+            </div>
+          </div>
+          <div id="partnersList" style="display:grid; gap:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ADMIN DASHBOARD (M. NIZAR) -->
+    <section id="tab-admin" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>لوحة إدارة م. نزار الضراسي</h2>
+          <p>إدارة الطلبات الواردة، اعتماد الفحص الهندسي للعقارات، تصدير البيانات، وضبط إعدادات الواتساب والنشر.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportRequestsCSV()">تصدير الطلبات (CSV)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportAllJSON()">نسخة احتياطية (JSON)</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">طباعة تقرير</button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="grid-4" style="margin-bottom:22px;">
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي الطلبات الواردة</div>
+          <div class="kpi-val" id="kpiTotalRequests">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">طلبات جديدة بانتظار المتابعة</div>
+          <div class="kpi-val" id="kpiNewRequests" style="color:var(--info);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">العقارات المعروضة</div>
+          <div class="kpi-val" id="kpiProperties">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">عقارات موثقة هندسياً</div>
+          <div class="kpi-val" id="kpiVerifiedProps" style="color:var(--success);">0</div>
+        </div>
+      </div>
+
+      <!-- Sub-tabs inside Admin -->
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+        <button type="button" class="btn btn-primary btn-sm" id="subtabRequestsBtn" onclick="switchAdminSubtab('requests')">صفحة الطلبات</button>
+        <button type="button" class="btn btn-outline btn-sm" id="subtabPropsBtn" onclick="switchAdminSubtab('props')">إدارة العقارات والفحص</button>
+        <button type="button" class="btn btn-outline btn-sm" id="subtabCloudBtn" onclick="switchAdminSubtab('cloud')">السحابة وإعدادات الواتساب</button>
+      </div>
+
+      <!-- Subtab 1: Requests Page -->
+      <div id="adminSubtab-requests">
+        <div class="filter-bar" style="grid-template-columns: 1.5fr 1fr 1fr auto;">
+          <div class="form-group">
+            <label for="reqSearch">بحث في الطلبات (اسم العميل، رقم الطلب، الخدمة...)</label>
+            <input type="text" id="reqSearch" class="form-control" placeholder="ابحث هنا..." oninput="renderRequestsTable()" />
+          </div>
+          <div class="form-group">
+            <label for="reqTypeFilter">نوع الطلب</label>
+            <select id="reqTypeFilter" class="form-control" onchange="renderRequestsTable()">
+              <option value="all">جميع الأنواع</option>
+              <option value="خدمة هندسية">خدمة هندسية</option>
+              <option value="مخطط جاهز">مخطط جاهز</option>
+              <option value="فحص عقار">فحص عقار</option>
+              <option value="إضافة عقار">إضافة عقار</option>
+              <option value="حاسبة البناء">حاسبة البناء</option>
+              <option value="انضمام شريك">انضمام شريك</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reqStatusFilter">حالة الطلب</label>
+            <select id="reqStatusFilter" class="form-control" onchange="renderRequestsTable()">
+              <option value="all">جميع الحالات</option>
+              <option value="جديد">جديد</option>
+              <option value="قيد التنفيذ">قيد التنفيذ</option>
+              <option value="مكتمل">مكتمل</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetRequestFilters()">إعادة ضبط</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم الطلب والتاريخ</th>
+                <th>العميل والتواصل</th>
+                <th>التصنيف والتفاصيل</th>
+                <th>الحالة</th>
+                <th>ملاحظات المهندس</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="requestsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Subtab 2: Properties Management -->
+      <div id="adminSubtab-props" style="display:none;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>العقار</th>
+                <th>النوع والموقع</th>
+                <th>السعر والمساحة</th>
+                <th>شارة الفحص الهندسي</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="adminPropsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Subtab 3: Cloud & WhatsApp Settings -->
+      <div id="adminSubtab-cloud" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <h3>إعدادات الواتساب والربط السحابي (Google Sheets)</h3>
+            <p class="desc">يتم إرسال كل طلب إلى الواتساب وحفظه في صفحة الطلبات، ويمكن ربطه بجدول Google Sheets للتخزين الدائم.</p>
+
+            <form onsubmit="saveSettings(event)">
+              <div class="form-group" style="margin-bottom:12px;">
+                <label for="settingWhatsapp">رقم الواتساب المستقبل للطلبات (مع مفتاح الدولة)</label>
+                <input type="text" id="settingWhatsapp" class="form-control" dir="ltr" value="967775069775" required />
+              </div>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label for="settingWebhook">رابط Google Apps Script Web App (اختياري للتخزين السحابي)</label>
+                <input type="url" id="settingWebhook" class="form-control" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" />
+              </div>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="settingBrandName">اسم المنصة</label>
+                <input type="text" id="settingBrandName" class="form-control" value="هندسة وعقار" required />
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary btn-sm">حفظ الإعدادات</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="testCloudWebhook()">اختبار الإرسال السحابي</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>كود Google Apps Script لربط جدول البيانات</h3>
+            <p class="desc">انسخ هذا الكود وضعه في Extensions ← Apps Script داخل جدول Google Sheets ثم انشره كـ Web App (Anyone).</p>
+            <div class="code-box" id="appsScriptCode">function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var data = JSON.parse(e.postData.contents);
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["RequestID", "Timestamp", "Category", "ClientName", "Phone", "Summary", "Notes"]);
+    }
+    sheet.appendRow([
+      data.id || "",
+      data.createdAt || new Date().toISOString(),
+      data.category || "",
+      data.clientName || "",
+      data.phone || "",
+      data.summary || "",
+      data.notes || ""
+    ]);
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "ok", id: data.id }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyAppsScript()">نسخ كود Apps Script</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">نافذة الطلب</h3>
+        <button type="button" class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <footer>
+    منصة <strong>هندسة وعقار</strong> — بإشراف ومتابعة <strong>م. نزار الضراسي</strong> | واتساب الإدارة: <strong dir="ltr">+967 775 069 775</strong>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "handasa_aqar_platform_v1";
+
+    const READY_PLANS = [
+      {
+        id: "PLN-101",
+        title: "مخطط فيلا / منزل سكني بواجهة 10م",
+        area: "140 م² للدور",
+        rooms: "مجلس + صالة + 3 غرف نوم + مطبخ + حمامات",
+        style: "معماري + إنشائي مبدئي",
+        price: "مخطط جاهز + تعديل بسيط"
+      },
+      {
+        id: "PLN-102",
+        title: "مخطط عمارة سكنية وتجارية (دور أرضي تجاري + شقق)",
+        area: "220 م² للدور",
+        rooms: "محلات/مواقف + شقق عائلية مستقلة",
+        style: "توزيع عملي ومواقف",
+        price: "مخطط جاهز + دراسة حسب الأرض"
+      },
+      {
+        id: "PLN-103",
+        title: "مخطط منزل اقتصادي عملي بمساحة مدمجة",
+        area: "100 م² للدور",
+        rooms: "استقبال + غرفتان + مطبخ + حمامان",
+        style: "اقتصادي منخفض الهدر",
+        price: "مخطط جاهز فوري"
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      settings: {
+        whatsapp: "967775069775",
+        webhookUrl: "",
+        brandName: "هندسة وعقار",
+        slogan: "منظومة متكاملة للتصميم، الإشراف، الفحص، والعقارات"
+      },
+      properties: [
+        {
+          id: "PRP-201",
+          title: "أرض سكنية مستوية على شارع نافذ",
+          deal: "بيع",
+          type: "أرض",
+          city: "القاعدة - إب",
+          area: 320,
+          price: "$ 42,000",
+          verified: true,
+          notes: "أبعاد منتظمة، وصول ميسر، ومطابقة مساحية مبدئية."
+        },
+        {
+          id: "PRP-202",
+          title: "منزل عائلي مشطّب جاهز للسكن",
+          deal: "بيع",
+          type: "منزل",
+          city: "إب - منطقة هادئة",
+          area: 210,
+          price: "$ 88,000",
+          verified: true,
+          notes: "تشطيب مرتب، خزان أرضي، وتوزيع داخلي مناسب للعائلة."
+        },
+        {
+          id: "PRP-203",
+          title: "شقة عائلية للإيجار السنوي أو الشهري",
+          deal: "إيجار",
+          type: "منزل",
+          city: "القاعدة - الشارع العام",
+          area: 125,
+          price: "$ 260 / شهر",
+          verified: false,
+          notes: "تهوية وإضاءة جيدة، قريبة من الخدمات الأساسية."
+        },
+        {
+          id: "PRP-204",
+          title: "محل / مساحة تجارية بواجهة مميزة",
+          deal: "إيجار",
+          type: "محل تجاري",
+          city: "القاعدة - شارع الثلاثين",
+          area: 65,
+          price: "$ 310 / شهر",
+          verified: true,
+          notes: "مناسبة لمعرض، مكتب خدمات، أو نشاط تجاري نشط."
+        }
+      ],
+      partners: [
+        {
+          id: "PRT-1",
+          name: "مؤسسة الأركان للمقاولات والإنشاءات",
+          category: "مقاولات عامة وبناء",
+          city: "القاعدة - إب",
+          phone: "77XXXXXXX",
+          notes: "تنفيذ هياكل خرسانية وأعمال تشطيب وفق المخططات."
+        },
+        {
+          id: "PRT-2",
+          name: "معرض المواد الإنشائية والحديد",
+          category: "مورد مواد بناء وحديد وإسمنت",
+          city: "إب",
+          phone: "73XXXXXXX",
+          notes: "توريد حديد التسليح، الإسمنت، والبلوك للمشاريع."
+        }
+      ],
+      requests: [
+        {
+          id: "REQ-1001",
+          createdAt: new Date().toLocaleString("ar-YE"),
+          category: "فحص عقار",
+          clientName: "أبو محمد (مغترب)",
+          phone: "770000000",
+          summary: "طلب فحص هندسي لأرض سكنية قبل إتمام الشراء في القاعدة",
+          notes: "تم جدولة المراجعة الفنية الأولية.",
+          status: "قيد التنفيذ",
+          whatsappUrl: ""
+        }
+      ]
+    };
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+          properties: Array.isArray(parsed.properties) ? parsed.properties : cloneDefaultState().properties,
+          partners: Array.isArray(parsed.partners) ? parsed.partners : cloneDefaultState().partners,
+          requests: Array.isArray(parsed.requests) ? parsed.requests : cloneDefaultState().requests
+        };
+      } catch (e) {
+        return cloneDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateHeaderAndBadges();
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 250);
+      }, 3400);
+    }
+
+    function updateHeaderAndBadges() {
+      document.getElementById("brandTitleDisplay").textContent = state.settings.brandName || "هندسة وعقار";
+      document.getElementById("brandSloganDisplay").textContent = state.settings.slogan || "";
+      document.getElementById("settingWhatsapp").value = state.settings.whatsapp || "967775069775";
+      document.getElementById("settingWebhook").value = state.settings.webhookUrl || "";
+      document.getElementById("settingBrandName").value = state.settings.brandName || "هندسة وعقار";
+
+      const newCount = state.requests.filter(r => r.status === "جديد").length;
+      const badge = document.getElementById("requestsBadge");
+      badge.textContent = newCount;
+      badge.style.display = newCount > 0 ? "inline-block" : "none";
+
+      document.getElementById("kpiTotalRequests").textContent = state.requests.length;
+      document.getElementById("kpiNewRequests").textContent = newCount;
+      document.getElementById("kpiProperties").textContent = state.properties.length;
+      document.getElementById("kpiVerifiedProps").textContent = state.properties.filter(p => p.verified).length;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll("#mainNav .nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+
+      if (tabName === "admin") {
+        renderRequestsTable();
+        renderAdminPropsTable();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchAdminSubtab(sub) {
+      document.getElementById("adminSubtab-requests").style.display = sub === "requests" ? "block" : "none";
+      document.getElementById("adminSubtab-props").style.display = sub === "props" ? "block" : "none";
+      document.getElementById("adminSubtab-cloud").style.display = sub === "cloud" ? "block" : "none";
+
+      document.getElementById("subtabRequestsBtn").className = "btn btn-sm " + (sub === "requests" ? "btn-primary" : "btn-outline");
+      document.getElementById("subtabPropsBtn").className = "btn btn-sm " + (sub === "props" ? "btn-primary" : "btn-outline");
+      document.getElementById("subtabCloudBtn").className = "btn btn-sm " + (sub === "cloud" ? "btn-primary" : "btn-outline");
+    }
+
+    /* Properties Rendering & Filtering */
+    function renderProperties() {
+      const deal = document.getElementById("filterDeal").value;
+      const type = document.getElementById("filterType").value;
+      const ver = document.getElementById("filterVerified").value;
+      const q = document.getElementById("filterSearch").value.trim().toLowerCase();
+
+      const list = state.properties.filter(p => {
+        if (deal !== "all" && p.deal !== deal) return false;
+        if (type !== "all" && p.type !== type) return false;
+        if (ver === "verified" && !p.verified) return false;
+        if (ver === "unverified" && p.verified) return false;
+        if (q) {
+          const hay = `${p.title} ${p.city} ${p.type} ${p.deal} ${p.notes}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("propertiesGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center;">لا توجد عقارات مطابقة لخيارات البحث الحالية.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const bannerClass = p.type === "أرض" ? "land" : (p.type === "محل تجاري" ? "commercial" : "");
+        const verBadge = p.verified
+          ? `<span class="pill pill-verified">✓ مفحوص هندسياً</span>`
+          : `<span class="pill pill-unverified">بانتظار الفحص</span>`;
+
+        return `
+          <div class="prop-card">
+            <div>
+              <div class="prop-banner ${bannerClass}">
+                <div class="prop-top-badges">
+                  <span class="pill pill-type">${escapeHtml(p.deal)} — ${escapeHtml(p.type)}</span>
+                  ${verBadge}
+                </div>
+                <div class="prop-price">${escapeHtml(p.price)}</div>
+              </div>
+              <div class="prop-body">
+                <div class="prop-title">${escapeHtml(p.title)}</div>
+                <div class="prop-loc">📍 ${escapeHtml(p.city)}</div>
+                <div class="prop-specs">
+                  <span>📐 المساحة: <strong>${p.area} م²</strong></span>
+                  <span>🔖 الرمز: <strong>${escapeHtml(p.id)}</strong></span>
+                </div>
+                <p class="prop-notes">${escapeHtml(p.notes || "")}</p>
+              </div>
+            </div>
+            <div class="prop-footer">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openPropertyInquiry('${escapeJs(p.id)}', '${escapeJs(p.title)}')">استفسار / حجز معاينة</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openInspectionModal('${escapeJs(p.title)} (${p.id})')">طلب فحص هندسي</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetPropertyFilters() {
+      document.getElementById("filterDeal").value = "all";
+      document.getElementById("filterType").value = "all";
+      document.getElementById("filterVerified").value = "all";
+      document.getElementById("filterSearch").value = "";
+      renderProperties();
+    }
+
+    /* Ready Plans */
+    function renderReadyPlans() {
+      const grid = document.getElementById("plansGrid");
+      grid.innerHTML = READY_PLANS.map(plan => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="pill" style="background:var(--primary-light); color:var(--primary);">${escapeHtml(plan.id)}</span>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-hover);">${escapeHtml(plan.price)}</span>
+          </div>
+          <h3>${escapeHtml(plan.title)}</h3>
+          <p class="desc" style="margin-bottom:8px;"><strong>المساحة:</strong> ${escapeHtml(plan.area)} | <strong>الطبيعة:</strong> ${escapeHtml(plan.style)}</p>
+          <p class="desc">${escapeHtml(plan.rooms)}</p>
+          <button type="button" class="btn btn-accent btn-sm" onclick="openPlanOrderModal('${escapeJs(plan.title)}', '${escapeJs(plan.id)}')">طلب هذا المخطط أو تعديله</button>
+        </div>
+      `).join("");
+    }
+
+    /* Building Calculator */
+    function calculateBuilding() {
+      const area = Math.max(20, Number(document.getElementById("calcArea").value) || 0);
+      const floors = Math.max(1, Number(document.getElementById("calcFloors").value) || 1);
+      const finish = document.getElementById("calcFinish").value;
+      const currency = document.getElementById("calcCurrency").value;
+
+      const totalArea = area * floors;
+      const steelTons = (totalArea * 0.06).toFixed(1);
+      const cementBags = Math.round(totalArea * 5.5);
+      const blocksCount = Math.round(totalArea * 38);
+
+      let ratePerSqmUsd = 220;
+      if (finish === "skeleton") ratePerSqmUsd = 115;
+      else if (finish === "luxury") ratePerSqmUsd = 310;
+
+      const totalUsd = Math.round(totalArea * ratePerSqmUsd);
+      const displayCost = currency === "SAR"
+        ? `${Math.round(totalUsd * 3.75).toLocaleString()} ر.س`
+        : `$ ${totalUsd.toLocaleString()}`;
+
+      document.getElementById("resTotalArea").textContent = `${totalArea.toLocaleString()} م²`;
+      document.getElementById("resSteel").textContent = `${steelTons} طن`;
+      document.getElementById("resCement").textContent = `${cementBags.toLocaleString()} كيس`;
+      document.getElementById("resBlocks").textContent = `${blocksCount.toLocaleString()} بلوكة`;
+      document.getElementById("resCost").textContent = displayCost;
+
+      return { area, floors, totalArea, finish, steelTons, cementBags, blocksCount, displayCost };
+    }
+
+    function resetCalculator() {
+      document.getElementById("calcArea").value = 150;
+      document.getElementById("calcFloors").value = 2;
+      document.getElementById("calcFinish").value = "standard";
+      document.getElementById("calcCurrency").value = "USD";
+      calculateBuilding();
+    }
+
+    function sendCalculatorToRequests() {
+      const r = calculateBuilding();
+      const summary = `حساب بناء: مساحة الدور ${r.area}م² × ${r.floors} أدوار (إجمالي ${r.totalArea}م²) | حديد ~${r.steelTons} طن، إسمنت ~${r.cementBags} كيس، بلوك ~${r.blocksCount} | التكلفة التقديرية: ${r.displayCost}`;
+      openQuickContactModal("حاسبة البناء", summary);
+    }
+
+    /* Partners */
+    function renderPartners() {
+      const box = document.getElementById("partnersList");
+      if (!state.partners.length) {
+        box.innerHTML = `<div class="card">لا يوجد شركاء مسجلون بعد.</div>`;
+        return;
+      }
+      box.innerHTML = state.partners.map(pt => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <h3 style="margin:0;">${escapeHtml(pt.name)}</h3>
+            <span class="pill" style="background:var(--accent-soft); color:#8f5d0d;">${escapeHtml(pt.category)}</span>
+          </div>
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">📍 ${escapeHtml(pt.city)} — 📞 ${escapeHtml(pt.phone)}</p>
+          <p style="font-size:13px;">${escapeHtml(pt.notes || "")}</p>
+        </div>
+      `).join("");
+    }
+
+    function submitPartner(e) {
+      e.preventDefault();
+      const name = document.getElementById("partnerName").value.trim();
+      const category = document.getElementById("partnerCategory").value;
+      const city = document.getElementById("partnerCity").value.trim();
+      const phone = document.getElementById("partnerPhone").value.trim();
+      const notes = document.getElementById("partnerNotes").value.trim();
+
+      state.partners.unshift({
+        id: "PRT-" + Math.floor(100 + Math.random() * 900),
+        name, category, city, phone, notes
+      });
+      renderPartners();
+      document.getElementById("partnerForm").reset();
+
+      createAndDispatchRequest({
+        category: "انضمام شريك",
+        clientName: name,
+        phone,
+        summary: `انضمام (${category}) — ${city} — ${notes || "بدون ملاحظات إضافية"}`
+      });
+    }
+
+    /* Modals & Request Dispatch */
+    function openModal(title, html) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openQuickContactModal(category, summaryText) {
+      openModal(`إرسال طلب (${category})`, `
+        <form onsubmit="handleQuickRequestSubmit(event, '${escapeJs(category)}')">
+          <div class="form-group" style="margin-bottom:12px;">
+            <label>الاسم الكامل *</label>
+            <input type="text" id="reqClientName" class="form-control" required placeholder="اكتب اسمك الكريم" />
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label>رقم الهاتف / واتساب *</label>
+            <input type="tel" id="reqClientPhone" class="form-control" required placeholder="مثال: 77XXXXXXX" />
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label>تفاصيل الطلب</label>
+            <textarea id="reqClientSummary" class="form-control" required>${escapeHtml(summaryText)}</textarea>
+          </div>
+          <button type="submit" class="btn btn-whatsapp" style="width:100%;">حفظ في صفحة الطلبات وإرسال للواتساب</button>
+        </form>
+      `);
+    }
+
+    function handleQuickRequestSubmit(e, category) {
+      e.preventDefault();
+      const clientName = document.getElementById("reqClientName").value.trim();
+      const phone = document.getElementById("reqClientPhone").value.trim();
+      const summary = document.getElementById("reqClientSummary").value.trim();
+      closeModal();
+      createAndDispatchRequest({ category, clientName, phone, summary });
+    }
+
+    function openServiceModal(serviceName) {
+      openQuickContactModal("خدمة هندسية", `طلب خدمة: ${serviceName}`);
+    }
+
+    function openPlanOrderModal(planTitle, planId) {
+      openQuickContactModal("مخطط جاهز", `طلب المخطط (${planId}): ${planTitle} — أرغب في الحصول عليه أو تعديله حسب أرضي.`);
+    }
+
+    function openInspectionModal(targetName) {
+      openQuickContactModal("فحص عقار", `طلب فحص هندسي وتقييم/تثبت قبل الشراء أو التعاقد بخصوص: ${targetName}`);
+    }
+
+    function openPropertyInquiry(propId, propTitle) {
+      openQuickContactModal("خدمة هندسية", `استفسار / طلب معاينة للعقار (${propId}): ${propTitle}`);
+    }
+
+    function openAddPropertyModal() {
+      openModal("إضافة عقار جديد للمنصة", `
+        <form onsubmit="handleAddProperty(event)">
+          <div class="form-group" style="margin-bottom:10px;">
+            <label>عنوان العقار *</label>
+            <input type="text" id="newPropTitle" class="form-control" required placeholder="مثال: أرض سكنية 250م² في القاعدة" />
+          </div>
+          <div class="grid-2" style="gap:10px; margin-bottom:10px;">
+            <div class="form-group">
+              <label>نوع التعامل *</label>
+              <select id="newPropDeal" class="form-control">
+                <option value="بيع">بيع</option>
+                <option value="إيجار">إيجار</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>نوع العقار *</label>
+              <select id="newPropType" class="form-control">
+                <option value="أرض">أرض</option>
+                <option value="منزل">منزل</option>
+                <option value="عمارة">عمارة</option>
+                <option value="محل تجاري">محل تجاري</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2" style="gap:10px; margin-bottom:10px;">
+            <div class="form-group">
+              <label>المدينة / الحي *</label>
+              <input type="text" id="newPropCity" class="form-control" required placeholder="مثال: القاعدة - إب" />
+            </div>
+            <div class="form-group">
+              <label>المساحة (م²) *</label>
+              <input type="number" id="newPropArea" class="form-control" required min="10" value="200" />
+            </div>
+          </div>
+          <div class="grid-2" style="gap:10px; margin-bottom:10px;">
+            <div class="form-group">
+              <label>السعر المطلوب *</label>
+              <input type="text" id="newPropPrice" class="form-control" required placeholder="مثال: $ 35,000 أو $ 250 / شهر" />
+            </div>
+            <div class="form-group">
+              <label>رقم تواصل المعلن *</label>
+              <input type="tel" id="newPropPhone" class="form-control" required placeholder="77XXXXXXX" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label>تفاصيل إضافية</label>
+            <textarea id="newPropNotes" class="form-control" placeholder="الحدود، الشوارع، الخدمات، أو ملاحظات أخرى..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent" style="width:100%;">إضافة العقار وإرسال الطلب للواتساب</button>
+        </form>
+      `);
+    }
+
+    function handleAddProperty(e) {
+      e.preventDefault();
+      const prop = {
+        id: "PRP-" + Math.floor(300 + Math.random() * 700),
+        title: document.getElementById("newPropTitle").value.trim(),
+        deal: document.getElementById("newPropDeal").value,
+        type: document.getElementById("newPropType").value,
+        city: document.getElementById("newPropCity").value.trim(),
+        area: Number(document.getElementById("newPropArea").value) || 0,
+        price: document.getElementById("newPropPrice").value.trim(),
+        verified: false,
+        notes: document.getElementById("newPropNotes").value.trim()
+      };
+      const phone = document.getElementById("newPropPhone").value.trim();
+
+      state.properties.unshift(prop);
+      renderProperties();
+      renderAdminPropsTable();
+      closeModal();
+
+      createAndDispatchRequest({
+        category: "إضافة عقار",
+        clientName: "معلن عقاري",
+        phone,
+        summary: `إضافة عقار (${prop.id}): ${prop.title} | ${prop.deal} ${prop.type} | ${prop.city} | ${prop.area}م² | السعر: ${prop.price}`
+      });
+    }
+
+    function createAndDispatchRequest({ category, clientName, phone, summary }) {
+      const id = "REQ-" + Math.floor(1000 + Math.random() * 9000);
+      const createdAt = new Date().toLocaleString("ar-YE");
+      const adminPhone = (state.settings.whatsapp || "967775069775").replace(/[^0-9]/g, "");
+
+      const waMessage = [
+        `📌 *طلب جديد من منصة ${state.settings.brandName || "هندسة وعقار"}*`,
+        `🔖 رقم الطلب: ${id}`,
+        `📂 التصنيف: ${category}`,
+        `👤 الاسم: ${clientName}`,
+        `📞 الهاتف: ${phone}`,
+        `📝 التفاصيل: ${summary}`,
+        `🕒 التاريخ: ${createdAt}`
+      ].join("\n");
+
+      const waUrl = `https://wa.me/${adminPhone}?text=${encodeURIComponent(waMessage)}`;
+
+      const reqObj = {
+        id,
+        createdAt,
+        category,
+        clientName,
+        phone,
+        summary,
+        notes: "",
+        status: "جديد",
+        whatsappUrl: waUrl
+      };
+
+      state.requests.unshift(reqObj);
+      saveState();
+      renderRequestsTable();
+
+      if (state.settings.webhookUrl) {
+        pushToWebhook(reqObj);
+      }
+
+      const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!win) {
+        showToast("تم حفظ الطلب في صفحة الطلبات؛ استخدم زر فتح الواتساب لإرساله.");
+      } else {
+        showToast(`تم حفظ الطلب ${id} وفتح رسالة الواتساب بنجاح.`);
+      }
+
+      openModal("تم تسجيل طلبك بنجاح", `
+        <p style="margin-bottom:12px;">
+          تم حفظ طلبك برقم مرجعي <strong>${escapeHtml(id)}</strong> في <strong>صفحة الطلبات</strong>، وتجهيز رسالة الواتساب إلى الرقم <strong dir="ltr">+${escapeHtml(adminPhone)}</strong>.
+        </p>
+        <div style="background:#f8fafb; border:1px solid var(--border); border-radius:8px; padding:12px; font-size:13px; margin-bottom:14px; white-space:pre-line;">${escapeHtml(waMessage)}</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">فتح واتساب الآن</a>
+          <button type="button" class="btn btn-outline" onclick="closeModal(); switchTab('admin');">عرض في صفحة الطلبات</button>
+        </div>
+      `);
+    }
+
+    async function pushToWebhook(payload) {
+      try {
+        await fetch(state.settings.webhookUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn("Webhook error:", err);
+      }
+    }
+
+    /* Requests Table inside Admin */
+    function renderRequestsTable() {
+      const q = (document.getElementById("reqSearch")?.value || "").trim().toLowerCase();
+      const tFilter = document.getElementById("reqTypeFilter")?.value || "all";
+      const sFilter = document.getElementById("reqStatusFilter")?.value || "all";
+
+      const filtered = state.requests.filter(r => {
+        if (tFilter !== "all" && r.category !== tFilter) return false;
+        if (sFilter !== "all" && r.status !== sFilter) return false;
+        if (q) {
+          const hay = `${r.id} ${r.clientName} ${r.phone} ${r.category} ${r.summary} ${r.notes}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById("requestsTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px;">لا توجد طلبات مطابقة.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const stClass = r.status === "مكتمل" ? "st-done" : (r.status === "قيد التنفيذ" ? "st-progress" : "st-new");
+        const cleanClientPhone = (r.phone || "").replace(/[^0-9]/g, "");
+        const replyLink = cleanClientPhone
+          ? `https://wa.me/${cleanClientPhone.startsWith("967") ? cleanClientPhone : "967" + cleanClientPhone}`
+          : "";
+
+        return `
+          <tr>
+            <td>
+              <strong>${escapeHtml(r.id)}</strong><br/>
+              <span style="font-size:11.5px; color:var(--muted);">${escapeHtml(r.createdAt)}</span>
+            </td>
+            <td>
+              <strong>${escapeHtml(r.clientName)}</strong><br/>
+              <span dir="ltr">${escapeHtml(r.phone)}</span>
+            </td>
+            <td>
+              <span class="pill" style="background:var(--primary-light); color:var(--primary); margin-bottom:4px;">${escapeHtml(r.category)}</span><br/>
+              <span>${escapeHtml(r.summary)}</span>
+            </td>
+            <td>
+              <span class="status-badge ${stClass}">${escapeHtml(r.status)}</span><br/>
+              <select class="form-control" style="margin-top:6px; padding:4px 6px; font-size:12px;" onchange="updateRequestStatus('${escapeJs(r.id)}', this.value)">
+                <option value="جديد" ${r.status === "جديد" ? "selected" : ""}>جديد</option>
+                <option value="قيد التنفيذ" ${r.status === "قيد التنفيذ" ? "selected" : ""}>قيد التنفيذ</option>
+                <option value="مكتمل" ${r.status === "مكتمل" ? "selected" : ""}>مكتمل</option>
+              </select>
+            </td>
+            <td>
+              <input type="text" class="form-control" style="padding:5px 8px; font-size:12px;" value="${escapeHtml(r.notes || "")}" placeholder="ملاحظة هندسية..." onchange="updateRequestNotes('${escapeJs(r.id)}', this.value)" />
+            </td>
+            <td>
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                ${r.whatsappUrl ? `<a href="${r.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">إرسال لواتساب الإدارة</a>` : ""}
+                ${replyLink ? `<a href="${replyLink}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">مراسلة العميل</a>` : ""}
+                <button type="button" class="btn btn-outline btn-sm" style="color:#b91c1c;" onclick="deleteRequest('${escapeJs(r.id)}')">حذف</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function resetRequestFilters() {
+      document.getElementById("reqSearch").value = "";
+      document.getElementById("reqTypeFilter").value = "all";
+      document.getElementById("reqStatusFilter").value = "all";
+      renderRequestsTable();
+    }
+
+    function updateRequestStatus(id, status) {
+      const item = state.requests.find(r => r.id === id);
+      if (item) {
+        item.status = status;
+        saveState();
+        renderRequestsTable();
+        showToast(`تم تحديث حالة الطلب ${id} إلى: ${status}`);
+      }
+    }
+
+    function updateRequestNotes(id, notes) {
+      const item = state.requests.find(r => r.id === id);
+      if (item) {
+        item.notes = notes;
+        saveState();
+      }
+    }
+
+    function deleteRequest(id) {
+      state.requests = state.requests.filter(r => r.id !== id);
+      saveState();
+      renderRequestsTable();
+      showToast(`تم حذف الطلب ${id}`);
+    }
+
+    /* Admin Properties Verification */
+    function renderAdminPropsTable() {
+      const tbody = document.getElementById("adminPropsTableBody");
+      tbody.innerHTML = state.properties.map(p => `
+        <tr>
+          <td><strong>${escapeHtml(p.id)}</strong> — ${escapeHtml(p.title)}</td>
+          <td>${escapeHtml(p.deal)} / ${escapeHtml(p.type)} — ${escapeHtml(p.city)}</td>
+          <td>${escapeHtml(p.price)} (${p.area} م²)</td>
+          <td>
+            ${p.verified
+              ? `<span class="pill pill-verified">✓ مفحوص هندسياً</span>`
+              : `<span class="pill pill-unverified">بانتظار الفحص</span>`}
+          </td>
+          <td>
+            <button type="button" class="btn btn-outline btn-sm" onclick="togglePropertyVerified('${escapeJs(p.id)}')">
+              ${p.verified ? "إلغاء شارة الفحص" : "اعتماد شارة الفحص ✓"}
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function togglePropertyVerified(id) {
+      const p = state.properties.find(x => x.id === id);
+      if (p) {
+        p.verified = !p.verified;
+        saveState();
+        renderProperties();
+        renderAdminPropsTable();
+        showToast(`تم تحديث حالة الفحص الهندسي للعقار ${id}`);
+      }
+    }
+
+    /* Settings & Exports */
+    function saveSettings(e) {
+      e.preventDefault();
+      state.settings.whatsapp = document.getElementById("settingWhatsapp").value.replace(/[^0-9]/g, "") || "967775069775";
+      state.settings.webhookUrl = document.getElementById("settingWebhook").value.trim();
+      state.settings.brandName = document.getElementById("settingBrandName").value.trim() || "هندسة وعقار";
+      saveState();
+      showToast("تم حفظ إعدادات المنصة والواتساب بنجاح.");
+    }
+
+    function testCloudWebhook() {
+      if (!state.settings.webhookUrl) {
+        showToast("أدخل رابط Google Apps Script أولاً ثم احفظ الإعدادات.");
+        return;
+      }
+      pushToWebhook({
+        id: "TEST-" + Math.floor(100 + Math.random() * 900),
+        createdAt: new Date().toLocaleString("ar-YE"),
+        category: "اختبار ربط",
+        clientName: "م. نزار الضراسي",
+        phone: state.settings.whatsapp,
+        summary: "رسالة اختبار اتصال من منصة هندسة وعقار",
+        notes: "اختبار ناجح"
+      });
+      showToast("تم إرسال حزمة اختبار إلى الرابط السحابي.");
+    }
+
+    function copyAppsScript() {
+      const code = document.getElementById("appsScriptCode").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code);
+      }
+      showToast("تم نسخ كود Google Apps Script.");
+    }
+
+    function exportRequestsCSV() {
+      const headers = ["ID", "Date", "Category", "ClientName", "Phone", "Status", "Summary", "Notes"];
+      const rows = state.requests.map(r => [
+        r.id, r.createdAt, r.category, r.clientName, r.phone, r.status, r.summary, r.notes || ""
+      ].map(val => `"${String(val || "").replace(/"/g, '""')}"`).join(","));
+
+      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      downloadBlob(csv, "handasa-aqar-requests.csv", "text/csv;charset=utf-8;");
+      showToast("تم تصدير ملف الطلبات CSV.");
+    }
+
+    function exportAllJSON() {
+      const json = JSON.stringify(state, null, 2);
+      downloadBlob(json, "handasa-aqar-backup.json", "application/json");
+      showToast("تم تحميل النسخة الاحتياطية JSON.");
+    }
+
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeJs(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    /* Init */
+    updateHeaderAndBadges();
+    renderProperties();
+    renderReadyPlans();
+    calculateBuilding();
+    renderPartners();
+    renderRequestsTable();
+    renderAdminPropsTable();
+  </script>
+</body>
+</html>
